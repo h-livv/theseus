@@ -24,7 +24,7 @@ def finish(fig,axs,run,y,top):
     fig.legend(h,l,frameon=False,loc='upper left',bbox_to_anchor=(y,top),ncol=4,fontsize=9.5,handlelength=1.5,columnspacing=1.6)
 if __name__=='__main__':
     plt.rcParams.update({'font.family':['Liberation Sans','DejaVu Sans'],'font.size':10.5,'text.color':INK,'axes.labelcolor':GREY,'xtick.color':GREY,'ytick.color':GREY})
-    note='Simulated fly brain (model of Shiu et al. 2024). Thin lines: five random orders, 40 trials per step. Thick: their average.\nDots, "whole brain": every neuron except the stimulated sensory ones replaced at once, 200 trials.'
+    note='Simulated fly brain (model of Shiu et al. 2024). Thin lines: five random orders, 40 trials per step. Thick: their average.\nDots, "whole brain": every neuron except the stimulated sensory ones replaced at once, 200 trials; "Removed" also keeps the measured neuron.\nCurves: the measured neuron (MN9 or aDN1) is never replaced, so "Removed" falls to zero through the loss of other neurons.'
     fig,ax=plt.subplots(2,2,figsize=(14,10.2),dpi=150); run=[panel(a,*t) for a,t in zip(ax.flat,TASKS)]; [a.set_xlabel('Neurons replaced so far, one at a time') for a in ax[1]]
     fig.suptitle('Replacing a fly brain’s neurons one at a time: how does behaviour change?',x=.05,ha='left',fontsize=17,fontweight='bold',y=.985); finish(fig,ax.flat,any(run),.042,.957); fig.text(.05,.012,note,fontsize=9,color=GREY); fig.subplots_adjust(left=.05,right=.985,top=.84,bottom=.11,hspace=.36,wspace=.13); fig.savefig(F/'one_neuron_at_a_time.png'); plt.close(fig)
     for t in TASKS:

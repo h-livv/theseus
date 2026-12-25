@@ -12,7 +12,7 @@ def init(th):
 def step(p,t,o,n,q): c=B.trial(t,p,q[:n],TRIALS,seed('onebyone',NAME[p],t,o,n)); return c[:,B.ro[t]],B.others(c,t)
 def job(x):
     p,t,o=x; t0=time.time(); f=OUT/f'{p}_{t}_{o}.npz'; g=OUT/f'{p}_{t}_{o}.part.npz'
-    if o=='all': c=B.trial(t,p,np.setdiff1d(np.arange(B.N),B.stim[t]),WHOLE,seed('onebyone all',NAME[p],t)); R,A=c[:,B.ro[t]],B.others(c,t)
+    if o=='all': c=B.trial(t,p,np.setdiff1d(np.arange(B.N),[*B.stim[t],B.ro[t]] if p=='removed' else B.stim[t]),WHOLE,seed('onebyone all',NAME[p],t)); R,A=c[:,B.ro[t]],B.others(c,t)
     else:
         q=B.order(t,o); R=np.zeros((len(q)+1,TRIALS),np.float32); A=np.zeros(R.shape,int); n0=0
         if g.exists(): z=np.load(g); R,A,n0=z['R'],z['A'],int(z['n'])
@@ -38,7 +38,7 @@ def write_csv():
             w=csv.writer(h); v=csv.writer(k); w.writerow(['part','order','neurons_replaced','mean_spikes_per_s','trials','runaway_trials']); v.writerow(['part','neurons_replaced','mean_spikes_per_s','sd_of_trials','trials','runaway_trials'])
             for p in PARTS:
                 for o in range(ORDERS): z=np.load(OUT/f'{p}_{t}_{o}.npz'); w.writerows([p,o+1,n,f'{x.mean():.4f}',len(x),int((a>2000).sum())] for n,(x,a) in enumerate(zip(z['R'],z['A'])))
-                z=np.load(OUT/f'{p}_{t}_all.npz'); v.writerow([p,'all except the stimulated sensory neurons',f"{z['R'].mean():.4f}",f"{z['R'].std(ddof=1):.4f}",len(z['R']),int((z['A']>2000).sum())])
+                z=np.load(OUT/f'{p}_{t}_all.npz'); v.writerow([p,'all except the stimulated sensory neurons'+(' and the one read out' if p=='removed' else ''),f"{z['R'].mean():.4f}",f"{z['R'].std(ddof=1):.4f}",len(z['R']),int((z['A']>2000).sum())])
 if __name__=='__main__':
     if 'sample' in sys.argv:
         init(8)
