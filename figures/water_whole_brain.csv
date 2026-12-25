@@ -1,0 +1,5 @@
+part,neurons_replaced,mean_spikes_per_s,sd_of_trials,trials,runaway_trials
+copy,all except the stimulated sensory neurons,30.5550,5.6681,200,0
+ai,all except the stimulated sensory neurons,31.2150,4.7784,200,0
+weak,all except the stimulated sensory neurons,7.9000,3.3007,200,0
+removed,all except the stimulated sensory neurons,0.0000,0.0000,200,0
