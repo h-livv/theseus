@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+data/brain/
+runs/
+engine/*.o
+engine/*.so
+engine/*.new
+data/ai_neuron_new.npz
