@@ -26,7 +26,7 @@ if __name__=='__main__':
     plt.rcParams.update({'font.family':['Liberation Sans','DejaVu Sans'],'font.size':10.5,'text.color':INK,'axes.labelcolor':GREY,'xtick.color':GREY,'ytick.color':GREY})
     note='Simulated fly brain (model of Shiu et al. 2024). Thin lines: five random orders, 40 trials per step. Thick: their average.\nDots, "whole brain": every neuron except the stimulated sensory ones replaced at once, 200 trials.'
     fig,ax=plt.subplots(2,2,figsize=(14,10.2),dpi=150); run=[panel(a,*t) for a,t in zip(ax.flat,TASKS)]; [a.set_xlabel('Neurons replaced so far, one at a time') for a in ax[1]]
-    fig.suptitle('Replacing a fly brain’s neurons one at a time: how does behaviour change?',x=.05,ha='left',fontsize=17,fontweight='bold',y=.985); finish(fig,ax.flat,any(run),.042,.957); fig.text(.05,.012,note,fontsize=9,color=GREY); fig.subplots_adjust(left=.05,right=.985,top=.84,bottom=.095,hspace=.36,wspace=.13); fig.savefig(F/'one_neuron_at_a_time.png'); plt.close(fig)
+    fig.suptitle('Replacing a fly brain’s neurons one at a time: how does behaviour change?',x=.05,ha='left',fontsize=17,fontweight='bold',y=.985); finish(fig,ax.flat,any(run),.042,.957); fig.text(.05,.012,note,fontsize=9,color=GREY); fig.subplots_adjust(left=.05,right=.985,top=.84,bottom=.11,hspace=.36,wspace=.13); fig.savefig(F/'one_neuron_at_a_time.png'); plt.close(fig)
     for t in TASKS:
         fig,a=plt.subplots(figsize=(10.5,6),dpi=150); r=panel(a,*t); a.set_xlabel('Neurons replaced so far, one at a time'); finish(fig,[a],r,.055,.99); fig.text(.065,.012,note,fontsize=8.5,color=GREY); fig.subplots_adjust(left=.065,right=.98,top=.79,bottom=.17); fig.savefig(F/f'{t[0]}.png'); plt.close(fig)
     print('figures written to',F)
