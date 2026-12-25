@@ -22,7 +22,7 @@ class Brain:
     def __init__(s,threads=8):
         s.ids=pd.read_csv(DATA/'brain/completeness_630.csv',index_col=0).index.values; s.N=len(s.ids); s.idx={int(x):i for i,x in enumerate(s.ids)}
         d=pd.read_parquet(DATA/'brain/connectivity_630.parquet',columns=['Presynaptic_Index','Postsynaptic_Index','Excitatory x Connectivity']); pre=d.iloc[:,0].values; o=np.argsort(pre,kind='stable')
-        s.post=d.iloc[:,1].values[o].astype(np.int32); s.w=(d.iloc[:,2].values[o].astype(np.int32)*.275).astype(np.float32); s.ptr=np.r_[0,np.cumsum(np.bincount(pre,minlength=s.N))].astype(np.int64)
+        s.post=d.iloc[:,1].values[o].astype(np.int32); s.syn=d.iloc[:,2].values[o].astype(np.int32); s.w=(s.syn*.275).astype(np.float32); s.ptr=np.r_[0,np.cumsum(np.bincount(pre,minlength=s.N))].astype(np.int64)
         s.th=threads; s.p=P(.1,20.,5.,7.,250*.275,22,18,10000); s.mix,s.lif=build(); z=np.load(DATA/'ai_neuron.npz'); s.net={k:z[k] for k in z.files}
         s.stim={t:np.array([s.idx[i] for g in v[0] for i in I['groups'][g]],np.int32) for t,v in TASKS.items()}; s.ro={t:s.idx[I['read'][v[2]]] for t,v in TASKS.items()}; s.active={t:np.array([s.idx[i] for i in I['active'][t]]) for t in TASKS}
     def trial(s,task,part,which,trials,sd):
