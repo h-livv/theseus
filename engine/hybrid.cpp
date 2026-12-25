@@ -16,7 +16,7 @@ struct alignas(32) St{ double u,g; int32_t last,ls; int16_t rf; uint8_t hot,kd; 
 struct Ev{ int32_t id; float a; };
 extern "C" int32_t hybrid_run(int32_t N,const int64_t*ptr,const int32_t*post,const float*w,const P*p,const Q*q,
   int32_t ns,const int32_t*stim,const double*rate,const uint8_t*kind,const float*gain,const float*drop,const float*jit,const float*cst,
-  const int32_t*nid,const Net*nets,int32_t nn,int32_t trials,uint64_t seed,int32_t nth,float*counts,int32_t nw,const int32_t*watch,float*wtr){
+  const int32_t*nid,const Net*nets,int32_t nn,int32_t trials,uint64_t seed,int32_t nth,float*counts,int32_t nw,const int32_t*watch,float*wtr,int32_t np,const int32_t*pulse,int32_t pstep){
  const double k=p->tau/(p->tm-p->tau); const int T=p->steps,BIN=(int)lround(1.0/p->dt),NB=T/BIN;
  std::vector<double> EM(T+2),EG(T+2); double cmax=0;
  for(int i=0;i<T+2;i++){EM[i]=exp(-i*p->dt/p->tm);EG[i]=exp(-i*p->dt/p->tau);cmax=std::max(cmax,k*(EM[i]-EG[i]));} cmax*=1.0000001;
@@ -78,6 +78,7 @@ extern "C" int32_t hybrid_run(int32_t N,const int64_t*ptr,const int32_t*post,con
    auto&D=ring[m%RL]; for(auto&e:D) for(int64_t z=ptr[e.id],zE=ptr[e.id+1];z<zE;z++){ __builtin_prefetch(&X[post[std::min(z+12,zE-1)]],1); recv(post[z],(double)e.a*w[z]); } D.clear();
    if(cont&&!dj.empty()&&m>=MID+p->delay&&(m-MID-p->delay)%BIN==0) for(int j:dj) recv(j,drive[j]);
    for(int i=0;i<ns;i++) if(nxt[i]==m){ int j=stim[i]; nxt[i]=m+gap(rate[i]); if(m!=X[j].ls){ if(kind[j]!=COPY){adv(j,m);X[j].u+=p->kick;chk(j);} else X[j].u+=p->kick; } }
+   if(np&&m==pstep) for(int i=0;i<np;i++) if(kind[pulse[i]]!=SILENT) send(m+p->delay,pulse[i],1.f);   // pulse: one extra spike from each listed neuron
    for(int j:S){ X[j].u=X[j].g=0; X[j].last=m;
      if(kind[j]==ADAPT){ bc[j]+=1; wake(j); continue; }
      if(kind[j]==PARAM){ int d=p->delay+(jit[j]>0?(int)(r2.u()*jit[j]/p->dt):0); bool lost=drop[j]>0&&r2.u()<drop[j]; if(!lost){send(m+d,j,1.f);note(j,(m+d-p->delay)/BIN,1);}   // logged when it effectively leaves

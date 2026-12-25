@@ -1,0 +1,15 @@
+run,task,part,complexity,complexity_of_perfect_copies,difference_percent,standard_error_percent,every_order_below_every_copy,every_order_above_every_copy
+first,sugar,ai,0.05544,0.05485,1.1,2.1,0,0
+first,sugar,weak,0.05848,0.05485,6.6,2.8,0,0
+first,sugar,removed,0.02870,0.05485,-47.7,4.7,1,0
+first,water,ai,0.06299,0.06909,-8.8,1.5,1,0
+first,water,weak,0.06419,0.06909,-7.1,2.1,0,0
+first,water,removed,0.02860,0.06909,-58.6,3.6,1,0
+first,bitter,ai,0.05927,0.05636,5.2,2.2,0,0
+first,bitter,weak,0.05577,0.05636,-1.0,1.8,0,0
+first,bitter,removed,0.03398,0.05636,-39.7,6.9,1,0
+first,groom,ai,0.04115,0.04341,-5.2,0.8,1,0
+first,groom,weak,0.04629,0.04341,6.6,1.0,0,1
+first,groom,removed,0.02010,0.04341,-53.7,1.2,1,0
+repeat,water,ai,0.04183,0.04504,-7.1,2.1,0,0
+repeat,groom,ai,0.03536,0.03722,-5.0,1.1,1,0

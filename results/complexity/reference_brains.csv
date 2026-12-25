@@ -1,0 +1,321 @@
+task,brain,repeat,complexity,share_of_map_changed
+sugar,normal,1,0.05782,0.01358
+sugar,normal,2,0.06711,0.01519
+sugar,normal,3,0.06608,0.01686
+sugar,normal,4,0.04990,0.01229
+sugar,normal,5,0.07193,0.01701
+sugar,normal,6,0.05713,0.01413
+sugar,normal,7,0.06298,0.01393
+sugar,normal,8,0.06332,0.01651
+sugar,normal,9,0.05919,0.01475
+sugar,normal,10,0.05644,0.01405
+sugar,normal,11,0.05851,0.01381
+sugar,normal,12,0.04990,0.01355
+sugar,normal,13,0.05266,0.01305
+sugar,normal,14,0.05954,0.01490
+sugar,normal,15,0.05782,0.01487
+sugar,normal,16,0.03958,0.01182
+sugar,normal,17,0.04956,0.01355
+sugar,normal,18,0.05334,0.01334
+sugar,normal,19,0.08397,0.01871
+sugar,normal,20,0.05610,0.01308
+sugar,normal,21,0.05231,0.01381
+sugar,normal,22,0.04749,0.01334
+sugar,normal,23,0.05541,0.01337
+sugar,normal,24,0.05782,0.01455
+sugar,normal,25,0.05403,0.01199
+sugar,normal,26,0.05438,0.01434
+sugar,normal,27,0.04784,0.01299
+sugar,normal,28,0.05266,0.01196
+sugar,normal,29,0.05266,0.01387
+sugar,normal,30,0.05128,0.01199
+sugar,normal,31,0.04336,0.01114
+sugar,normal,32,0.04267,0.01240
+sugar,normal,33,0.05369,0.01326
+sugar,normal,34,0.05713,0.01422
+sugar,normal,35,0.06642,0.01663
+sugar,normal,36,0.05782,0.01422
+sugar,normal,37,0.04749,0.01179
+sugar,normal,38,0.05885,0.01402
+sugar,normal,39,0.07915,0.01636
+sugar,normal,40,0.05059,0.01405
+sugar,all synapses at 60%,1,0.03682,0.00604
+sugar,all synapses at 60%,2,0.03786,0.00607
+sugar,all synapses at 60%,3,0.03614,0.00622
+sugar,all synapses at 60%,4,0.03235,0.00587
+sugar,all synapses at 60%,5,0.03476,0.00610
+sugar,all synapses at 60%,6,0.03373,0.00557
+sugar,all synapses at 60%,7,0.03476,0.00613
+sugar,all synapses at 60%,8,0.03476,0.00639
+sugar,all synapses at 60%,9,0.03545,0.00610
+sugar,all synapses at 60%,10,0.03614,0.00572
+sugar,all synapses at 60%,11,0.03614,0.00648
+sugar,all synapses at 60%,12,0.03648,0.00622
+sugar,all synapses at 60%,13,0.03407,0.00604
+sugar,all synapses at 60%,14,0.03614,0.00595
+sugar,all synapses at 60%,15,0.03923,0.00622
+sugar,all synapses at 60%,16,0.03269,0.00569
+sugar,all synapses at 60%,17,0.03786,0.00663
+sugar,all synapses at 60%,18,0.03338,0.00563
+sugar,all synapses at 60%,19,0.03614,0.00604
+sugar,all synapses at 60%,20,0.03442,0.00548
+sugar,all synapses at 60%,21,0.03682,0.00633
+sugar,all synapses at 60%,22,0.03614,0.00616
+sugar,all synapses at 60%,23,0.03407,0.00604
+sugar,all synapses at 60%,24,0.03682,0.00648
+sugar,all synapses at 60%,25,0.03579,0.00619
+sugar,all synapses at 60%,26,0.03648,0.00648
+sugar,all synapses at 60%,27,0.03510,0.00578
+sugar,all synapses at 60%,28,0.03545,0.00604
+sugar,all synapses at 60%,29,0.03682,0.00633
+sugar,all synapses at 60%,30,0.03751,0.00587
+sugar,all synapses at 60%,31,0.03786,0.00663
+sugar,all synapses at 60%,32,0.03442,0.00592
+sugar,all synapses at 60%,33,0.03579,0.00628
+sugar,all synapses at 60%,34,0.03476,0.00581
+sugar,all synapses at 60%,35,0.03442,0.00616
+sugar,all synapses at 60%,36,0.03166,0.00554
+sugar,all synapses at 60%,37,0.03614,0.00625
+sugar,all synapses at 60%,38,0.03854,0.00610
+sugar,all synapses at 60%,39,0.03545,0.00625
+sugar,all synapses at 60%,40,0.03407,0.00601
+water,normal,1,0.07065,0.01829
+water,normal,2,0.06878,0.01812
+water,normal,3,0.07346,0.01742
+water,normal,4,0.07018,0.01804
+water,normal,5,0.06784,0.01796
+water,normal,6,0.06269,0.01717
+water,normal,7,0.07065,0.01750
+water,normal,8,0.07252,0.01817
+water,normal,9,0.07439,0.01858
+water,normal,10,0.07579,0.01825
+water,normal,11,0.06597,0.01729
+water,normal,12,0.06176,0.01725
+water,normal,13,0.07720,0.01987
+water,normal,14,0.06316,0.01688
+water,normal,15,0.07767,0.01833
+water,normal,16,0.06737,0.01633
+water,normal,17,0.06503,0.01625
+water,normal,18,0.06503,0.01708
+water,normal,19,0.06550,0.01596
+water,normal,20,0.06924,0.01713
+water,normal,21,0.07813,0.01804
+water,normal,22,0.06691,0.01842
+water,normal,23,0.07392,0.01783
+water,normal,24,0.07065,0.01779
+water,normal,25,0.06457,0.01608
+water,normal,26,0.07579,0.01875
+water,normal,27,0.07018,0.01658
+water,normal,28,0.07065,0.01663
+water,normal,29,0.06878,0.01621
+water,normal,30,0.07346,0.01904
+water,normal,31,0.06878,0.01758
+water,normal,32,0.08001,0.01746
+water,normal,33,0.07346,0.01837
+water,normal,34,0.07392,0.01925
+water,normal,35,0.06457,0.01750
+water,normal,36,0.07112,0.01792
+water,normal,37,0.06924,0.01862
+water,normal,38,0.08094,0.02013
+water,normal,39,0.06457,0.01712
+water,normal,40,0.07626,0.01942
+water,all synapses at 60%,1,0.03743,0.00542
+water,all synapses at 60%,2,0.03649,0.00571
+water,all synapses at 60%,3,0.03556,0.00554
+water,all synapses at 60%,4,0.03556,0.00550
+water,all synapses at 60%,5,0.03556,0.00583
+water,all synapses at 60%,6,0.03883,0.00588
+water,all synapses at 60%,7,0.03696,0.00600
+water,all synapses at 60%,8,0.03556,0.00562
+water,all synapses at 60%,9,0.03883,0.00621
+water,all synapses at 60%,10,0.03649,0.00608
+water,all synapses at 60%,11,0.03696,0.00567
+water,all synapses at 60%,12,0.03696,0.00558
+water,all synapses at 60%,13,0.03603,0.00571
+water,all synapses at 60%,14,0.03930,0.00600
+water,all synapses at 60%,15,0.03603,0.00567
+water,all synapses at 60%,16,0.03322,0.00562
+water,all synapses at 60%,17,0.03649,0.00571
+water,all synapses at 60%,18,0.03603,0.00558
+water,all synapses at 60%,19,0.03743,0.00575
+water,all synapses at 60%,20,0.03790,0.00583
+water,all synapses at 60%,21,0.03369,0.00558
+water,all synapses at 60%,22,0.03743,0.00575
+water,all synapses at 60%,23,0.03649,0.00537
+water,all synapses at 60%,24,0.03509,0.00562
+water,all synapses at 60%,25,0.03696,0.00562
+water,all synapses at 60%,26,0.03649,0.00579
+water,all synapses at 60%,27,0.03509,0.00571
+water,all synapses at 60%,28,0.03369,0.00554
+water,all synapses at 60%,29,0.03696,0.00571
+water,all synapses at 60%,30,0.03743,0.00567
+water,all synapses at 60%,31,0.03415,0.00558
+water,all synapses at 60%,32,0.03556,0.00542
+water,all synapses at 60%,33,0.03743,0.00550
+water,all synapses at 60%,34,0.03322,0.00542
+water,all synapses at 60%,35,0.03930,0.00575
+water,all synapses at 60%,36,0.03977,0.00608
+water,all synapses at 60%,37,0.03462,0.00550
+water,all synapses at 60%,38,0.03603,0.00546
+water,all synapses at 60%,39,0.03743,0.00550
+water,all synapses at 60%,40,0.03322,0.00538
+bitter,normal,1,0.05597,0.01616
+bitter,normal,2,0.04755,0.01384
+bitter,normal,3,0.05471,0.01653
+bitter,normal,4,0.04713,0.01410
+bitter,normal,5,0.05976,0.01554
+bitter,normal,6,0.06438,0.01841
+bitter,normal,7,0.05639,0.01502
+bitter,normal,8,0.06186,0.01605
+bitter,normal,9,0.06901,0.01801
+bitter,normal,10,0.06607,0.01808
+bitter,normal,11,0.05092,0.01620
+bitter,normal,12,0.05344,0.01587
+bitter,normal,13,0.05260,0.01476
+bitter,normal,14,0.04839,0.01461
+bitter,normal,15,0.07196,0.01904
+bitter,normal,16,0.04545,0.01498
+bitter,normal,17,0.07238,0.02033
+bitter,normal,18,0.07070,0.02015
+bitter,normal,19,0.05976,0.01557
+bitter,normal,20,0.04924,0.01587
+bitter,normal,21,0.06144,0.01613
+bitter,normal,22,0.05849,0.01657
+bitter,normal,23,0.04629,0.01351
+bitter,normal,24,0.06018,0.01557
+bitter,normal,25,0.06607,0.01753
+bitter,normal,26,0.04376,0.01421
+bitter,normal,27,0.04545,0.01443
+bitter,normal,28,0.08585,0.02443
+bitter,normal,29,0.04797,0.01535
+bitter,normal,30,0.04629,0.01480
+bitter,normal,31,0.04671,0.01561
+bitter,normal,32,0.05723,0.01491
+bitter,normal,33,0.07028,0.01745
+bitter,normal,34,0.04839,0.01494
+bitter,normal,35,0.06607,0.01804
+bitter,normal,36,0.07196,0.01834
+bitter,normal,37,0.05218,0.01572
+bitter,normal,38,0.06354,0.01683
+bitter,normal,39,0.07070,0.01904
+bitter,normal,40,0.06102,0.01694
+bitter,all synapses at 60%,1,0.04040,0.00849
+bitter,all synapses at 60%,2,0.04082,0.00790
+bitter,all synapses at 60%,3,0.04166,0.00827
+bitter,all synapses at 60%,4,0.04124,0.00863
+bitter,all synapses at 60%,5,0.03914,0.00838
+bitter,all synapses at 60%,6,0.04503,0.00834
+bitter,all synapses at 60%,7,0.03703,0.00771
+bitter,all synapses at 60%,8,0.04166,0.00779
+bitter,all synapses at 60%,9,0.03956,0.00782
+bitter,all synapses at 60%,10,0.04208,0.00819
+bitter,all synapses at 60%,11,0.04419,0.00849
+bitter,all synapses at 60%,12,0.04545,0.00841
+bitter,all synapses at 60%,13,0.03956,0.00878
+bitter,all synapses at 60%,14,0.03956,0.00845
+bitter,all synapses at 60%,15,0.03998,0.00845
+bitter,all synapses at 60%,16,0.03914,0.00838
+bitter,all synapses at 60%,17,0.04166,0.00860
+bitter,all synapses at 60%,18,0.04334,0.00897
+bitter,all synapses at 60%,19,0.04208,0.00871
+bitter,all synapses at 60%,20,0.04461,0.00830
+bitter,all synapses at 60%,21,0.04461,0.00863
+bitter,all synapses at 60%,22,0.04334,0.00841
+bitter,all synapses at 60%,23,0.04082,0.00852
+bitter,all synapses at 60%,24,0.03998,0.00893
+bitter,all synapses at 60%,25,0.03745,0.00849
+bitter,all synapses at 60%,26,0.03871,0.00845
+bitter,all synapses at 60%,27,0.03871,0.00845
+bitter,all synapses at 60%,28,0.04208,0.00823
+bitter,all synapses at 60%,29,0.04629,0.00856
+bitter,all synapses at 60%,30,0.04082,0.00834
+bitter,all synapses at 60%,31,0.04376,0.00863
+bitter,all synapses at 60%,32,0.04082,0.00793
+bitter,all synapses at 60%,33,0.03914,0.00797
+bitter,all synapses at 60%,34,0.03871,0.00823
+bitter,all synapses at 60%,35,0.03871,0.00830
+bitter,all synapses at 60%,36,0.04376,0.00849
+bitter,all synapses at 60%,37,0.03577,0.00838
+bitter,all synapses at 60%,38,0.04208,0.00830
+bitter,all synapses at 60%,39,0.03493,0.00782
+bitter,all synapses at 60%,40,0.04419,0.00871
+groom,normal,1,0.04445,0.01162
+groom,normal,2,0.04476,0.01069
+groom,normal,3,0.04292,0.01041
+groom,normal,4,0.04507,0.01126
+groom,normal,5,0.03740,0.01051
+groom,normal,6,0.03985,0.01021
+groom,normal,7,0.04231,0.01111
+groom,normal,8,0.04323,0.01085
+groom,normal,9,0.04445,0.01108
+groom,normal,10,0.04261,0.01031
+groom,normal,11,0.04231,0.01080
+groom,normal,12,0.04384,0.01023
+groom,normal,13,0.04507,0.01046
+groom,normal,14,0.04874,0.01111
+groom,normal,15,0.03526,0.00936
+groom,normal,16,0.03893,0.01044
+groom,normal,17,0.03955,0.01026
+groom,normal,18,0.05181,0.01134
+groom,normal,19,0.04077,0.01036
+groom,normal,20,0.04476,0.01049
+groom,normal,21,0.04047,0.01023
+groom,normal,22,0.04813,0.01154
+groom,normal,23,0.04292,0.01100
+groom,normal,24,0.04568,0.01075
+groom,normal,25,0.04353,0.01131
+groom,normal,26,0.04047,0.00992
+groom,normal,27,0.04261,0.01077
+groom,normal,28,0.03893,0.01044
+groom,normal,29,0.04139,0.00990
+groom,normal,30,0.04415,0.01059
+groom,normal,31,0.03801,0.00961
+groom,normal,32,0.04292,0.01018
+groom,normal,33,0.04568,0.01139
+groom,normal,34,0.04292,0.01108
+groom,normal,35,0.03832,0.01049
+groom,normal,36,0.04721,0.01144
+groom,normal,37,0.04077,0.00997
+groom,normal,38,0.04384,0.01069
+groom,normal,39,0.04261,0.01008
+groom,normal,40,0.04660,0.01159
+groom,all synapses at 60%,1,0.02085,0.00326
+groom,all synapses at 60%,2,0.02085,0.00332
+groom,all synapses at 60%,3,0.02023,0.00373
+groom,all synapses at 60%,4,0.02238,0.00337
+groom,all synapses at 60%,5,0.01993,0.00308
+groom,all synapses at 60%,6,0.02146,0.00362
+groom,all synapses at 60%,7,0.01901,0.00319
+groom,all synapses at 60%,8,0.02023,0.00321
+groom,all synapses at 60%,9,0.02207,0.00324
+groom,all synapses at 60%,10,0.02085,0.00373
+groom,all synapses at 60%,11,0.02330,0.00321
+groom,all synapses at 60%,12,0.02545,0.00344
+groom,all synapses at 60%,13,0.02269,0.00347
+groom,all synapses at 60%,14,0.02177,0.00350
+groom,all synapses at 60%,15,0.01931,0.00306
+groom,all synapses at 60%,16,0.02115,0.00347
+groom,all synapses at 60%,17,0.02177,0.00334
+groom,all synapses at 60%,18,0.02330,0.00347
+groom,all synapses at 60%,19,0.02023,0.00288
+groom,all synapses at 60%,20,0.02177,0.00316
+groom,all synapses at 60%,21,0.01993,0.00332
+groom,all synapses at 60%,22,0.02391,0.00398
+groom,all synapses at 60%,23,0.02115,0.00314
+groom,all synapses at 60%,24,0.01962,0.00311
+groom,all synapses at 60%,25,0.01962,0.00306
+groom,all synapses at 60%,26,0.01901,0.00321
+groom,all synapses at 60%,27,0.01931,0.00314
+groom,all synapses at 60%,28,0.02422,0.00391
+groom,all synapses at 60%,29,0.02023,0.00347
+groom,all synapses at 60%,30,0.01931,0.00357
+groom,all synapses at 60%,31,0.02054,0.00326
+groom,all synapses at 60%,32,0.02177,0.00373
+groom,all synapses at 60%,33,0.01962,0.00311
+groom,all synapses at 60%,34,0.02330,0.00339
+groom,all synapses at 60%,35,0.02269,0.00298
+groom,all synapses at 60%,36,0.02361,0.00326
+groom,all synapses at 60%,37,0.01839,0.00334
+groom,all synapses at 60%,38,0.02146,0.00347
+groom,all synapses at 60%,39,0.02299,0.00401
+groom,all synapses at 60%,40,0.01870,0.00301

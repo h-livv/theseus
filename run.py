@@ -1,12 +1,12 @@
-"""Replace the neurons of a fly brain one at a time and measure the behaviour at every step.
-usage: python run.py [processes] [threads each]        all runs (about 2 hours on 12 threads); every finished order is kept, rerun to resume; then writes figures/*.csv
+"""Experiment 1, behaviour. Replace the neurons of a fly brain one at a time and measure the behaviour at every step.
+usage: python run.py [processes] [threads each]        all runs (about 2 hours on 12 threads); every finished order is kept, rerun to resume; then writes results/behaviour/*.csv
        python run.py sample                            a few steps only, under a minute, writes nothing
-       python run.py normal                            the normal brain, 20,000 trials per behaviour: which neurons are active (data/neurons.json) and the usual range (figures/normal_brain.csv)"""
+       python run.py normal                            the normal brain, 20,000 trials per behaviour: which neurons are active (data/neurons.json) and the usual range (results/behaviour/normal_brain.csv)"""
 import csv,json,os,sys,time,zlib,numpy as np
 from multiprocessing import Pool
 from flybrain import Brain,TASKS,HERE,seed
 PARTS=['copy','ai','weak','removed']; NAME=dict(copy='copy',ai='gru32',weak='low10',removed='silence')           # NAME: labels inside the random seeds, kept so that the runs reproduce
-ORDERS,TRIALS,WHOLE=5,40,200; OUT=HERE/'results'; FIG=HERE/'figures'
+ORDERS,TRIALS,WHOLE=5,40,200; OUT=HERE/'runs'; CSV=HERE/'results/behaviour'
 def init(th):
     global B; B=Brain(th)
 def step(p,t,o,n,q): c=B.trial(t,p,q[:n],TRIALS,seed('onebyone',NAME[p],t,o,n)); return c[:,B.ro[t]],B.others(c,t)
@@ -31,10 +31,10 @@ def write_normal():
     I=json.load(open(HERE/'data/neurons.json')); rows=[]
     for t in TASKS: r,a,I['active'][t]=normal(t); rows.append([t,f'{r.mean():.4f}',*np.quantile(r,[.025,.975]),f'{r.std(ddof=1):.4f}',len(r),int((a>2000).sum())]); print(rows[-1],len(I['active'][t]),'active neurons',flush=True)
     json.dump(I,open(HERE/'data/neurons.json','w'),indent=0)
-    with open(FIG/'normal_brain.csv','w',newline='') as h: w=csv.writer(h); w.writerow(['task','mean','low_95','high_95','sd_of_trials','trials','runaway_trials']); w.writerows(rows)
+    with open(CSV/'normal_brain.csv','w',newline='') as h: w=csv.writer(h); w.writerow(['task','mean','low_95','high_95','sd_of_trials','trials','runaway_trials']); w.writerows(rows)
 def write_csv():
     for t in TASKS:
-        with open(FIG/f'{t}.csv','w',newline='') as h, open(FIG/f'{t}_whole_brain.csv','w',newline='') as k:
+        with open(CSV/f'{t}.csv','w',newline='') as h, open(CSV/f'{t}_whole_brain.csv','w',newline='') as k:
             w=csv.writer(h); v=csv.writer(k); w.writerow(['part','order','neurons_replaced','mean_spikes_per_s','trials','runaway_trials']); v.writerow(['part','neurons_replaced','mean_spikes_per_s','sd_of_trials','trials','runaway_trials'])
             for p in PARTS:
                 for o in range(ORDERS): z=np.load(OUT/f'{p}_{t}_{o}.npz'); w.writerows([p,o+1,n,f'{x.mean():.4f}',len(x),int((a>2000).sum())] for n,(x,a) in enumerate(zip(z['R'],z['A'])))
@@ -49,4 +49,4 @@ if __name__=='__main__':
     jobs=[(p,t,o) for t in TASKS for o in ['all',*range(ORDERS)] for p in PARTS if not (OUT/f'{p}_{t}_{o}.npz').exists()]; jobs.sort(key=lambda j:(j[2]!='all' or j[0]!='copy',-dict(ai=3,copy=2).get(j[0],1)*(3 if j[1]=='groom' else 1)))
     with Pool(P,init,(th,)) as pool:
         for i,(p,t,o,s) in enumerate(pool.imap_unordered(job,jobs),1): print(f'{i}/{len(jobs)} {p} {t} order {o}: {s:.0f}s, {time.time()-t0:.0f}s in all',flush=True)
-    write_csv(); print('numbers written to',FIG)
+    write_csv(); print('numbers written to',CSV)

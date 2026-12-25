@@ -1,0 +1,13 @@
+task,part,neurons_replaced,complexity,share_of_map_changed
+sugar,copy,all except the stimulated sensory neurons,0.06367,0.01478
+sugar,ai,all except the stimulated sensory neurons,0.05231,0.01337
+sugar,weak,all except the stimulated sensory neurons,0.06264,0.01416
+water,copy,all except the stimulated sensory neurons,0.07533,0.01825
+water,ai,all except the stimulated sensory neurons,0.05802,0.01692
+water,weak,all except the stimulated sensory neurons,0.06457,0.01583
+bitter,copy,all except the stimulated sensory neurons,0.05681,0.01753
+bitter,ai,all except the stimulated sensory neurons,0.05933,0.01749
+bitter,weak,all except the stimulated sensory neurons,0.04797,0.01399
+groom,copy,all except the stimulated sensory neurons,0.03801,0.01010
+groom,ai,all except the stimulated sensory neurons,0.04108,0.01064
+groom,weak,all except the stimulated sensory neurons,0.03434,0.00856
