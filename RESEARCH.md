@@ -318,6 +318,19 @@ So AI neurons do change the response, by a little. Behaviour barely shows it: af
 
 Is the response smaller, or less varied? Both. The share of cells that changed fell too, but by less than the score: by 4% and 2% for water, and by 1% both times for grooming (first run and repeat).
 
+### Over the whole curve
+
+The numbers above use only the second half of the replacements, because at the start most of the active neurons are still original. Does the result depend on that choice? To find out, we compared the whole curves as well. This was decided later, with the results above already known, and the first half of the repeat was measured only then (`whole_curve.py`, same orders, pulses and seeds as the rest of the repeat).
+
+| Whole curve, AI neurons against perfect copies | First run | Repeat |
+|---|---|---|
+| Water | −6.5% ± 1.0 | −4.9% ± 1.1 |
+| Grooming | −4.1% ± 0.4 | −3.5% ± 0.7 |
+
+The differences are smaller, as expected, but just as clear: for both behaviours and in both runs, every AI order was below every copy order.
+
+### The other two behaviours
+
 For sugar there is no difference (+1% ± 2). For sugar + bitter the score is slightly higher (+5% ± 2), which is borderline: the orders of the two groups overlap, and this behaviour was not repeated.
 
 ## 10. Behaviour and complexity side by side
@@ -388,6 +401,7 @@ All three tip at the same point, but into different states. AI neurons imitate w
 | Hinge neurons (section 4) | `python hinge.py` | about 2 minutes |
 | Experiment 2 | `python complexity.py` | about 100 minutes |
 | Repeat | `python complexity.py repeat` | about 20 minutes |
+| Whole curve (section 9) | `python whole_curve.py` | about 8 minutes |
 | Checks (sections 6, 7 and 11) | `python checks.py` | about 5 minutes |
 | All figures | `python plot.py` | under a minute |
 | Train the AI neuron again (optional) | `pip install -r requirements-train.txt`, then `python train.py` | a few minutes on a GPU, slower without one |
@@ -403,6 +417,7 @@ Everything is seeded. On the original machine, training again gave exactly the s
 | `flybrain.py`, `engine/` | The simulator (Python and C++) and the four parts |
 | `run.py` | Experiment 1, behaviour |
 | `hinge.py` | Removes every active neuron on its own (section 4) |
+| `whole_curve.py` | AI neurons against perfect copies over the whole curve (section 9) |
 | `complexity.py`, `checks.py` | Experiment 2, complexity, and the checks of its score |
 | `train.py` | How the AI neuron was trained |
 | `plot.py` | Draws all figures from the CSV files |
@@ -421,7 +436,9 @@ Everything is seeded. On the original machine, training again gave exactly the s
 | `results/complexity/whole_brain.csv` | Every neuron replaced at once |
 | `results/complexity/reference_brains.csv` | 40 repeats each: normal brain, and all synapses at 60% |
 | `results/complexity/comparison.csv` | Every part against perfect copies, first run and repeat |
-| `results/complexity/repeat.csv` | The repeat for water and grooming |
+| `results/complexity/repeat.csv` | The repeat for water and grooming, second half of the replacements |
+| `results/complexity/repeat_first_half.csv` | The first half of the repeat |
+| `results/complexity/whole_curve.csv` | Every part against perfect copies over the whole curve, first run and repeat |
 | `results/complexity/measure_check.csv` | Section 7 |
 | `results/complexity/tipping_point.csv` | Section 11 |
 | `results/complexity/response_maps.csv` | The maps in section 6, one row per changed cell |

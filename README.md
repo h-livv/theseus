@@ -48,7 +48,7 @@ Nobody can measure consciousness directly, but there is a signature of it called
 
 ![Complexity of the brain's response while neurons are replaced one at a time](figures/complexity/overview.png)
 
-Removing neurons wears the response down gradually, and it lasts longer than the behaviour does. With AI neurons it stays close to normal, but ends up slightly lower for two behaviours: about 5% for grooming and 7 to 9% for water. I repeated those two with new random orders, pulses and trials, and the difference was still there.
+Removing neurons wears the response down gradually, and it lasts longer than the behaviour does. With AI neurons it stays close to normal, but is slightly lower for two behaviours: about 4% for grooming and 5 to 7% for water, averaged over the whole curve. I repeated those two with new random orders, pulses and trials, and the difference was still there.
 
 ## Conclusion
 
