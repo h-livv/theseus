@@ -28,6 +28,16 @@ def behaviour():
     fig.suptitle('Replacing a fly brain’s neurons one at a time: how does behaviour change?',x=.05,ha='left',fontsize=17,fontweight='bold',y=.985); finish(fig,ax.flat,any(run),.042,.957); fig.text(.05,.012,note,fontsize=9,color=GREY); fig.subplots_adjust(left=.05,right=.985,top=.84,bottom=.11,hspace=.36,wspace=.13); fig.savefig(F1/'overview.png'); plt.close(fig)
     for t in TASKS:
         fig,a=plt.subplots(figsize=(10.5,6),dpi=150); r=panel(a,*t); a.set_xlabel('Neurons replaced so far, one at a time'); finish(fig,[a],r,.055,.99); fig.text(.065,.012,note,fontsize=8.5,color=GREY); fig.subplots_adjust(left=.065,right=.98,top=.79,bottom=.17); fig.savefig(F1/f'{t[0]}.png'); plt.close(fig)
+CELLS=dict(sugar={'720575940623211725':'Roundup'},water={'720575940623211725':'Roundup'},bitter={'720575940624600840':'CB0219, the brake'},groom={'720575940630907434':'aBN1','720575940629806974':'aDN2'})
+def hinge():
+    """Every active neuron removed on its own."""
+    R=read(D1/'one_removed.csv'); N={r['task']:float(r['mean']) for r in read(D1/'normal_brain.csv')}; fig,ax=plt.subplots(1,4,figsize=(15,4.9),dpi=150)
+    for a,t in zip(ax,TASKS):
+        g=sorted(((float(r['mean_in_200_new_trials'] or r['mean_spikes_per_s']),r['neuron_removed']) for r in R if r['task']==t[0])); n=len(g); y=np.array([v for v,_ in g]); a.axhline(N[t[0]],color=GREY,lw=.8,ls=(0,(4,4)),zorder=1); a.plot(range(1,n+1),y,'o',color='#9a9a9a',ms=3.5,mew=0,zorder=2)
+        for i,(v,j) in enumerate(g,1):
+            if j in CELLS[t[0]]: low=i<n/2; a.plot([i],[v],'o',color='#f47230',ms=8,mec='white',mew=1.2,zorder=4,clip_on=False); a.annotate(CELLS[t[0]][j],(i,v),xytext=(8 if low else -8,7 if v<2 else -1),textcoords='offset points',va='center',ha='left' if low else 'right',fontsize=9.5)
+        a.set_xlim(-n*.02,n*1.02); a.set_ylim(0,max(y.max(),N[t[0]])*1.12); a.set_xticks([1,n]); a.set_title(t[1],loc='left',fontsize=11.5,fontweight='bold'); a.set_xlabel('Neuron removed, sorted by effect'); tidy(a)
+    ax[0].set_ylabel('Firing of the measured neuron (spikes/s)'); fig.suptitle('Removing just one neuron: does a behaviour hang on it?',x=.045,ha='left',fontsize=14,fontweight='bold',y=.975); fig.text(.045,.015,'Each dot: one active neuron removed on its own, all others intact. 20 trials each; the five lowest and five highest in each panel were measured again with 200 new trials, which are shown. Dashed: normal brain.',fontsize=8.5,color=GREY); fig.subplots_adjust(left=.045,right=.99,top=.83,bottom=.18,wspace=.16); fig.savefig(F1/'hinge.png'); plt.close(fig)
 def tidy(a,axis='y'): a.grid(axis=axis,color='#dedede',lw=.6); a.set_axisbelow(True); [a.spines[s].set_visible(False) for s in('top','right','left')]; a.tick_params(length=0)
 def curves(t,part,f='curves.csv'):
     """Neurons replaced, and complexity as orders x steps."""
@@ -86,5 +96,5 @@ def both():
     h,l=ax[0,0].get_legend_handles_labels(); fig.legend(h,l,frameon=False,loc='upper left',bbox_to_anchor=(.045,.95),ncol=2,fontsize=10); fig.suptitle('Behaviour and complexity side by side',x=.052,ha='left',fontsize=14,fontweight='bold',y=.99); fig.text(.052,.012,'Averages of five random orders. Note the different scale for sugar + bitter with neurons removed: losing the brake lets feeding rise far above normal.',fontsize=8.5,color=GREY); fig.subplots_adjust(left=.052,right=.99,top=.86,bottom=.105,hspace=.2,wspace=.16); fig.savefig(F2/'behaviour_and_complexity.png'); plt.close(fig)
 if __name__=='__main__':
     plt.rcParams.update({'font.family':['Liberation Sans','DejaVu Sans'],'font.size':10.5,'text.color':INK,'axes.labelcolor':GREY,'xtick.color':GREY,'ytick.color':GREY}); [f.mkdir(parents=True,exist_ok=True) for f in(F1,F2)]
-    for f in(behaviour,complexity,comparison,measure_check,tipping_point,response_maps,both): f(); print('drawn:',f.__name__,flush=True)
+    for f in(behaviour,hinge,complexity,comparison,measure_check,tipping_point,response_maps,both): f(); print('drawn:',f.__name__,flush=True)
     print('figures written to',HERE/'figures')

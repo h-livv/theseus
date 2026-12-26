@@ -129,7 +129,45 @@ Firing of the neuron that drives the behaviour, in spikes/s:
 - **Perfect copies** gave the same spikes as the original in every check.
 - **AI neurons** kept every behaviour close to normal, also water and bitter, which they had never seen. With the whole brain replaced they stayed within 5% of normal for sugar, water and grooming, and 0.4 spikes/s above it for sugar + bitter.
 - **10% too weak** sounds harmless, but the error points the same way in every neuron and adds up: water feeding lost more than half, and 74% with the whole brain replaced.
-- **Removing** neurons broke behaviour, often suddenly. Sugar feeding was down by half after about 74 of 340. Water feeding jumped up or collapsed depending on the order, and was gone in all five orders after 162 of 239. Grooming often rose at first, then stopped after 115 to 300 of 388, depending on the order, mostly in one step. With sugar + bitter, removals released the brake in three of the five orders, and feeding rose up to 96 spikes/s, more than for sugar alone, before it fell to zero.
+- **Removing** neurons broke behaviour, often suddenly. Sugar feeding was down by half after about 74 of 340. Water feeding jumped up or collapsed depending on the order, and was gone in all five orders after 162 of 239. Grooming often rose at first, then stopped after 115 to 300 of 388, in one step in every order (see [hinge neurons](#hinge-neurons)). With sugar + bitter, removals released the brake in three of the five orders, and feeding rose up to 96 spikes/s, more than for sugar alone, before it fell to zero.
+
+### Hinge neurons
+
+Grooming stopped in a single step in every order. That step was always the same neuron, FlyWire ID `720575940630907434`. Its position in the order is simply where the shuffle had put it, so the range of 115 to 300 says nothing about how much damage grooming can take:
+
+| Order | Removed at step | aDN1 before and after (spikes/s) |
+|---|---|---|
+| 1 | 115 | 26 → 0 |
+| 2 | 300 | 26 → 0 |
+| 3 | 123 | 51 → 0 |
+| 4 | 235 | 18 → 0 |
+| 5 | 143 | 37 → 0 |
+
+The measured neuron itself (aDN1) is never removed here, so the drop is not an artefact of losing the readout.
+
+**Test.** `hinge.py` removes every active neuron on its own from an otherwise intact brain, with 20 trials each. The five lowest and five highest of each behaviour are measured again with 200 new trials, because the extremes of a long list are partly luck.
+
+![Every active neuron removed on its own](figures/behaviour/hinge.png)
+
+| Behaviour | Normal | Strongest single removal | Result | Within 10% of normal |
+|---|---|---|---|---|
+| Grooming | 23.2 | aBN1 | **0.0** | 377 of 388 neurons |
+| Water | 30.8 | Roundup | **0.9** | 203 of 239 |
+| Sugar + bitter | 4.3 | CB0219 | **61.6** | 114 of 270 (many small deviations are noise at this low rate) |
+| Sugar | 67.5 | Roundup | 49.6 | 329 of 340 |
+
+**Which cell is the grooming hinge?** It is **aBN1** (antennal grooming brain interneuron 1), not aBN2. Both were described by Hampel et al. (2015). The authors of the model use this ID as aBN1 in [their code](https://github.com/philshiu/Drosophila_brain_model/blob/main/figures.ipynb), and [Virtual Fly Brain](https://www.virtualflybrain.org/term/abn1-vfb_fw001307/) lists it as aBN1 too (type SAD093, predicted to be cholinergic, so excitatory).
+
+- **Circuit:** touch neurons on the antennae connect to aBN1 and aBN2, and these connect to the descending neurons aDN1 and aDN2 (Shiu et al. 2024).
+- **Why aBN1 can be a hinge:** there is only one aBN1 per hemisphere, but several aBN2 (Shiu et al. 2024). In the wiring used here it has 78 synapses directly onto aDN1. The second strongest removal, aDN2, has 32 and only lowers grooming to 16.7. aDN1 still has other inputs without aBN1, but they no longer make it fire.
+- **Fits earlier work:** Shiu et al. also silenced neurons one at a time and found aBN1 among the three that lower aDN1 by more than 20%.
+- **In a real fly** the loss may be less complete. Shiu et al. describe aBN1 and aBN2 as each "at least partially required" for antennal grooming.
+
+**Water and sugar.** Roundup is the name the authors of the model give to a pair of neurons, one on each side (type CB0553). The hinge for water (`720575940623211725`) has 424 synapses onto the measured feeding neuron MN9; its partner has 3. For sugar the same neuron is the strongest single removal too, but there feeding only drops by about a quarter, so other paths carry it.
+
+**Sugar + bitter: the brake.** CB0219 (`720575940624600840`) receives 247 synapses from the stimulated bitter neurons and none from the sugar neurons, and it inhibits others, Roundup among them. This explains why removals released the brake in only three of the five orders. In those three, feeding jumped when CB0219 was removed (at step 167, 3 and 86). In the other two, feeding had already stopped for good before its turn came.
+
+A hinge is not a law, though. In two of the five orders water feeding had stopped before Roundup was removed. In two others it came back afterwards, once up to the normal level and once to about a third of it, probably because later removals took away inhibition.
 
 Single figures: [sugar](figures/behaviour/sugar.png), [water](figures/behaviour/water.png), [sugar + bitter](figures/behaviour/bitter.png), [grooming](figures/behaviour/groom.png).
 
@@ -347,6 +385,7 @@ All three tip at the same point, but into different states. AI neurons imitate w
 | Normal range and lists of active neurons (optional) | `python run.py normal` | |
 | A few steps of experiment 1, to try it out | `python run.py sample` | under a minute |
 | Experiment 1 | `python run.py` | about 2 hours |
+| Hinge neurons (section 4) | `python hinge.py` | about 2 minutes |
 | Experiment 2 | `python complexity.py` | about 100 minutes |
 | Repeat | `python complexity.py repeat` | about 20 minutes |
 | Checks (sections 6, 7 and 11) | `python checks.py` | about 5 minutes |
@@ -363,6 +402,7 @@ Everything is seeded. On the original machine, training again gave exactly the s
 |---|---|
 | `flybrain.py`, `engine/` | The simulator (Python and C++) and the four parts |
 | `run.py` | Experiment 1, behaviour |
+| `hinge.py` | Removes every active neuron on its own (section 4) |
 | `complexity.py`, `checks.py` | Experiment 2, complexity, and the checks of its score |
 | `train.py` | How the AI neuron was trained |
 | `plot.py` | Draws all figures from the CSV files |
@@ -375,6 +415,7 @@ Everything is seeded. On the original machine, training again gave exactly the s
 |---|---|
 | `results/behaviour/<behaviour>.csv` | Experiment 1: firing rate for every part, order and step |
 | `results/behaviour/<behaviour>_whole_brain.csv` | Every neuron replaced at once |
+| `results/behaviour/one_removed.csv` | Every active neuron removed on its own, and its position in the five orders |
 | `results/behaviour/normal_brain.csv` | Normal range, 20,000 trials per behaviour |
 | `results/complexity/curves.csv` | Experiment 2: score and share of cells changed for every part, order and step |
 | `results/complexity/whole_brain.csv` | Every neuron replaced at once |
@@ -396,9 +437,11 @@ Everything is seeded. On the original machine, training again gave exactly the s
 - D'Andola et al. (2018). *Bistability, causality, and complexity in cortical networks: an in vitro perturbational study.* Cerebral Cortex 28, 2233. [link](https://academic.oup.com/cercor/article/28/7/2233/3835700)
 - Dorkenwald et al. (2024). *Neuronal wiring diagram of an adult brain.* Nature. [doi:10.1038/s41586-024-07558-y](https://doi.org/10.1038/s41586-024-07558-y)
 - Findlay et al. (2024). *Dissociating artificial intelligence from artificial consciousness.* [arXiv:2412.04571](https://arxiv.org/abs/2412.04571)
+- Hampel, Franconville, Simpson, Seeds (2015). *A neural command circuit for grooming movement control.* eLife 4, e08758. [doi:10.7554/eLife.08758](https://doi.org/10.7554/eLife.08758)
 - Kaspar, Schuster (1987). *Easily calculable measure for the complexity of spatiotemporal patterns.* Physical Review A 36, 842.
 - Lempel, Ziv (1976). *On the complexity of finite sequences.* IEEE Transactions on Information Theory 22, 75–81.
 - Leung et al. (2021). *Integrated information structure collapses with anesthetic loss of conscious arousal in Drosophila melanogaster.* PLoS Computational Biology 17, e1008722. [link](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008722)
 - Mediano, Seth, Barrett (2019). *Measuring integrated information: comparison of candidate measures in theory and simulation.* Entropy 21, 17. [arXiv:1806.09373](https://arxiv.org/abs/1806.09373)
 - MICrONS Consortium (2025). *Functional connectomics spanning multiple areas of mouse visual cortex.* Nature 640, 435–447. [link](https://par.nsf.gov/biblio/10623788-functional-connectomics-spanning-multiple-areas-mouse-visual-cortex)
+- Schlegel et al. (2024). *Whole-brain annotation and multi-connectome cell typing of Drosophila.* Nature. Cell types of FlyWire neurons, [annotation table](https://github.com/flyconnectome/flywire_annotations).
 - Shiu et al. (2024). *A Drosophila computational brain model reveals sensorimotor processing.* Nature. [doi:10.1038/s41586-024-07763-9](https://doi.org/10.1038/s41586-024-07763-9)

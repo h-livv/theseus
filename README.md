@@ -27,6 +27,19 @@ Each panel is one behaviour, measured by how fast the neuron that drives it fire
 
 AI neurons keep all four behaviours close to normal, even for water and bitter, which they never saw in training. Neurons that are only 10% too weak do more damage, and feeding on water drops by more than half. Removing neurons breaks the behaviour, often suddenly.
 
+## The hinge neuron
+
+Grooming always stopped in one step, but at a different point in every order, anywhere from 115 to 300 removals. It turned out to be the same neuron each time. If you remove only that one and leave the rest of the brain alone, grooming goes from 23.2 spikes/s straight to zero.
+
+![Every neuron removed on its own](figures/behaviour/hinge.png)
+
+The neuron is **aBN1**, a known interneuron of the antennal grooming circuit (Hampel et al. 2015). So I removed every active neuron on its own, for all four behaviours:
+
+- **Grooming**: hangs entirely on aBN1
+- **Water**: hangs almost entirely on one neuron called Roundup (30.8 to 0.9)
+- **Sugar + bitter**: one neuron, CB0219, is the brake. Without it, feeding jumps from 4.3 to 61.6
+- **Sugar**: no hinge, the worst single removal costs about a quarter
+
 ## Complexity
 
 Behaviour is read from a single neuron, so a lot could change in the rest of the brain without showing up there. I wanted to look at something closer to consciousness.
@@ -51,6 +64,7 @@ This doesn't tell us whether the fly is conscious. Complexity is only a signatur
 
 - Shiu et al. (2024), *A Drosophila computational brain model reveals sensorimotor processing*, Nature. [doi:10.1038/s41586-024-07763-9](https://doi.org/10.1038/s41586-024-07763-9)
 - Dorkenwald et al. (2024), *Neuronal wiring diagram of an adult brain*, Nature. [doi:10.1038/s41586-024-07558-y](https://doi.org/10.1038/s41586-024-07558-y)
+- Hampel et al. (2015), *A neural command circuit for grooming movement control*, eLife. [doi:10.7554/eLife.08758](https://doi.org/10.7554/eLife.08758)
 - Casali et al. (2013), *A theoretically based index of consciousness independent of sensory processing and behavior*, Science Translational Medicine. [doi:10.1126/scitranslmed.3006294](https://doi.org/10.1126/scitranslmed.3006294). The complexity measure used here is a simplified version of theirs.
 
 License: MIT (see [`LICENSE`](LICENSE)). Material from others is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md).
