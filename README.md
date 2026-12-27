@@ -2,6 +2,8 @@
 
 Replacing the neurons of a simulated fruit fly brain one at a time, to see when it stops being the same brain.
 
+There is also a [five-minute video](https://www.youtube.com/watch?v=4Tfcf6VP-i4) about it.
+
 ## Idea
 
 The name comes from the Ship of Theseus: if you replace every plank of a ship one by one, is it still the same ship?
